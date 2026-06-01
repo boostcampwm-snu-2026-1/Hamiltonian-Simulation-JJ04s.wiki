@@ -71,7 +71,7 @@ $$
 ## 3. 기술 스택
 
 ### Frontend
-- React + JavaScript
+- `React + JavaScript`: JSDoc을 이용해 물리량의 성격과 물리 단위를 명시.
 
 ### Database
 - MongoDB
