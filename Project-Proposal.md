@@ -68,7 +68,24 @@ $$
 
 > ...
 
-
 ## 3. 기술 스택
 
-(추후 추가 예정)
+### Frontend
+- React + JavaScript
+
+### Database
+- MongoDB
+
+### Workspace
+
+#### 퍼텐셜 편집
+- `react-konva`: 드래그, 확대/축소, 격자 표시, 영역 선택 등 인터랙티브한 퍼텐셜 편집 기능 구현
+- `math.js`: 사용자가 수식으로 퍼텐셜 \(V(x)\), \(V(x,y)\)를 입력할 경우 수식 파싱 및 격자값 계산에 사용
+
+#### 결과 시각화
+- `plotly.js`: 에너지 레벨, 파동함수, 확률밀도, 2D heatmap 등 정적 결과 시각화
+- `requestAnimationFrame + Canvas`: 시간 진화에 따른 파동함수 및 확률밀도 변화를 프레임 단위로 렌더링
+
+#### 수치해석 엔진
+- 초기 구현은 JavaScript 기반으로 진행
+- 격자 크기 증가 또는 2D 시간 진화 등으로 계산량이 커져 성능 저하가 발생할 경우, 계산 루틴을 C 기반 WebAssembly(WASM)로 최적화
