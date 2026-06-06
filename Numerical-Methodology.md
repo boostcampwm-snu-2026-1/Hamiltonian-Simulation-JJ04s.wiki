@@ -69,6 +69,85 @@ where
 
 ### 2D space
 
+2D 공간에서 슈뢰딩거 방정식은 
+
+$$
+-\frac{\hbar^2}{2m} \left( \frac{\partial^2 \psi}{\partial x^2} + \frac{\partial^2 \psi}{\partial y^2} \right) + V(x,y)\psi(x,y) = E\psi(x, y)
+$$
+
+로 나타난다. 이때 유한차분법에서 이계미분계수는 각각
+
+$$
+\frac{\partial^2 \psi}{\partial x^2} \approx \frac{\psi(x+h,y) + \psi(x-h,y) - 2\psi(x,y)}{h^2},
+$$
+
+$$
+\frac{\partial^2 \psi}{\partial y^2} \approx \frac{\psi(x,y+h)+\psi(x,y-h)-2\psi(x,y)}{h^2}
+$$
+
+로 근사한다.
+
+2D 공간을 정사각형 영역 
+
+$$
+[x_0,x_n] \times [y_0,y_n]
+$$
+
+으로 두고, 편의상 각 방향을 동일한 간격
+
+$$
+h = \frac{x_n - x_0}{n} = \frac{y_n - y_0}{n}
+$$
+
+으로 분할하자. 그러면 유한차분 근사에서 2D 슈뢰딩거 방정식은 다음과 같이 근사된다. 
+
+$$
+-\frac{\hbar^2}{2m}
+\left( \frac{\psi_{i+1,j} + \psi_{i-1,j} + \psi_{i,j+1} + \psi_{i,j-1} - 4\psi_{i,j}}{h^2} \right) +
+V_{i,j}\psi_{i,j} = E\psi_{i,j}, \quad i = 1,2,\cdots,n-1, \quad j=1,2,\cdots,n-1
+$$
+
+where
+- $\psi_{i,j} = \psi(x_i,y_j)$
+- $V_{i,j} = V(x_i,y_j)$
+
+이는 다음의 5점 차분식으로 이해할 수 있다.
+
+```text
+          (i,j+1)
+              |
+              |
+(i-1,j) ---- (i,j) ---- (i+1,j)
+              |
+              |
+          (i,j-1)
+```
+
+위와 마찬가지로 경계에서의 함숫값에 0을 대입한다. 즉 
+
+$$
+\psi_{0,j} = \psi_{i, 0} = \psi_{n, j} = \psi_{i, n} = 0
+$$
+
+이다.
+
+위와 같이 주어진 방정식을 행렬 표현으로 변환하기 위해 2차원 배열인 $\psi_{i, j}$를
+
+$$
+\mathbf{\Psi} = \begin{bmatrix}
+\psi_{1,1} \\ 
+\psi_{1,2} \\ 
+\vdots \\ 
+\psi_{2,1} \\ 
+\psi_{2,2} \\ 
+\vdots
+\end{bmatrix}
+$$
+
+로 정의하자. 서로 인접한 5개의 점들이 하나의 방정식을 생성하므로 
+
+---
+
 ## 시간 진화 슈뢰딩거 방정식
 
 ### 1D space
