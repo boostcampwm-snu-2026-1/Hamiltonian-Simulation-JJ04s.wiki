@@ -138,15 +138,65 @@ $$
 \psi_{1,1} \\ 
 \psi_{1,2} \\ 
 \vdots \\ 
+\psi_{1,n-1} \\
 \psi_{2,1} \\ 
 \psi_{2,2} \\ 
 \vdots
 \end{bmatrix}
 $$
 
-로 정의하자. 서로 인접한 5개의 점들이 하나의 방정식을 생성하므로 
+로 정의하자. 서로 인접한 5개의 점들이 하나의 방정식을 생성하므로, 인접한 점들을 서로 연결하기 위해 해밀토니안 행렬은
 
----
+$$
+H = \begin{bmatrix}
+A_1 & B & 0 & 0 & \cdots & 0 & 0 \\
+B & A_2 & B & 0 & \cdots & 0 & 0 \\
+0 & B & A_3 & B & \cdots & 0 & 0 \\
+\vdots & & & \ddots & & & \vdots \\
+0 & 0 & 0 & 0 & \cdots & A_{n-2} & B \\
+0 & 0 & 0 & 0 & \cdots & B & A_{n-1}
+\end{bmatrix}
+$$
+
+로 구성되며, 이때 
+
+$$
+A_i = \begin{bmatrix}
+4\alpha + V_{i,1} & -\alpha & 0 & \cdots & 0 & 0 \\
+-\alpha & 4\alpha + V_{i,2} & -\alpha & \cdots & 0 & 0 \\
+0 & -\alpha & 4\alpha + V_{i,3} & \cdots & 0 & 0 \\
+\vdots & & \ddots & & & \vdots \\
+0 & 0 & 0 & \cdots & 4\alpha + V_{i,n-2} & -\alpha \\
+0 & 0 & 0 & \cdots & -\alpha & 4\alpha + V_{i,n-1}
+\end{bmatrix}, \qquad B = \begin{bmatrix}
+-\alpha & 0 & 0 & \cdots & 0 & 0 \\
+0 & -\alpha & 0 & \cdots & 0 & 0 \\
+0 & 0 & -\alpha & \cdots & 0 & 0 \\
+\vdots & & \ddots & & & \vdots \\
+0 & 0 & 0 & \cdots & -\alpha & 0 \\
+0 & 0 & 0 & \cdots & 0 & -\alpha
+\end{bmatrix} = -\alpha I
+$$
+
+where
+- $\alpha = \frac{\hbar^2}{2mh^2}$
+
+이다. 결과적으로 이 또한 위와 같이 $H \mathbf{\Psi} = E \mathbf{\Psi}$의 고윳값 방정식으로 표현된다.
+
+--- 
+
+$$
+T = \begin{bmatrix}
+2\alpha & -\alpha & 0 & \cdots & 0 & 0 \\
+-\alpha & 2\alpha & -\alpha & \cdots & 0 & 0 \\
+0 & -\alpha & 2\alpha & \cdots & 0 & 0 \\
+\vdots & & & \ddots & & \vdots \\
+0 & 0 & 0 & \cdots & 2\alpha & -\alpha \\
+0 & 0 & 0 & \cdots & -\alpha & 2\alpha
+\end{bmatrix}
+$$
+
+로 정의하면 $H = T \otimes I + I \otimes T + diag(V)$로 표현할 수 있다.
 
 ## 시간 진화 슈뢰딩거 방정식
 
